@@ -1,2 +1,0 @@
-Documentation URL
-Changelog URL
