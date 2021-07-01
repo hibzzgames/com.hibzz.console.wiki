@@ -26,11 +26,23 @@ public class CustomCommandExample : ConsoleCommand
     // default constructor is used to set the default values when creating the console command asset
     public CustomCommandExample()
     {
-        CommandWord = "example";
+        CommandWord = "example";    // by default /example is used to execute the command
+        RequiresAdminAccess = true; // by default this command can only be executed when the player has admin access
+        IncludeInScan = true;       // by default this command gets included in automatic command scan
+    }
+
+    // whenever the player enters the command, this function is called with a list of space-separated strings as args
+    public override bool Process(string[] args)
+    {
+         DeveloperConsoleUI.log("example message with first args = " + args[0]);    // Prints the message with the first args in default color
+         DeveloperConsoleUI.log("Yellow Message", Color.yellow);                    // Prints the message in yellow color
+         return true;                                                               // if the command executes successfully return true, else false
     }
 }
 
 ```
+
+The next step is to create the console command asset.
 
 
 <br>
