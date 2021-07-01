@@ -10,6 +10,25 @@ Once the package is installed, navigate to `Packages > hibzz.unity.console > Pre
 
 By default, the Slash button (`/`) is used as the prefix and to activate the console from the keyboard. This can be modified easily in the prefab. You may also change the default log color from here.
 
+<br>
+
+## Creating custom commands
+Creating custom commands is a two-step process: Creating the custom console command script, then creating the console command asset. Below is a template on how to format a custom command script while using the hibzz.console framework.
+
+```c#
+using unity.engine;
+using hibzz.console;
+
+[CommandTooltip("Tooltip for what this console command does goes here")]
+public class CustomCommandExample : ConsoleCommand
+{
+
+}
+
+```
+
+
+<br>
 
 ## Built-in console commands
 Here is a list of built-in commands available with hibzz.console:
