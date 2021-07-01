@@ -44,7 +44,7 @@ public class CustomCommandExample : ConsoleCommand
 
 The next step is to create the console command asset. To do so, go to the asset browser and right-click and navigate to the create menu. From there you can navigate through the dropdown lists as specified in the `menuName` in the script above. Here is a [reference image](https://user-images.githubusercontent.com/37605842/124120843-da267a80-da91-11eb-9f74-18eb032d8bc0.png) that represents how to navigate and create the example console command asset scripted above.
 
-After creating the console command asset, the asset lets the users modify the commands how they want. By default, the users can change the Command Word, choose if they want to mark the asset as an admin only command, or if they want to mark the asset to be ignored in the automatic scan. While writing the custom command scripts, the users can also specify additional properties like the `password` field in the built-in console command called `AdminPassword`. 
+After creating the console command asset, the asset lets the users modify the commands how they want. By default, the users can change the Command Word, choose if they want to mark the asset as an admin-only command, or if they want to mark the asset to be ignored in the automatic scan. While writing the custom command scripts, the users can also specify additional properties like the `password` field in the built-in console command called `AdminPassword`. 
 
 <br>
 
@@ -57,3 +57,16 @@ Here is a list of built-in commands available with hibzz.console:
 - /admin revoke - revokes admin access to the console commands
 
 *Note: `Packages > hibzz.unity.console > Commands` stores the built-in commands. Here you may mark a console command to be not included in the automatic scan.*
+
+<br>
+
+## API Functions
+`DeveloperConsoleUI.Log("Message");` - Prints the message
+
+`DeveloperConsoleUI.Log("Message", Color.green);` - prints the message with the given color
+
+`DeveloperConsoleUI.Clear();` - clears the console log
+
+`DeveloperConsoleUI.instance.DeveloperConsole.RequestAdminAccess();` - Grants console admin access
+
+`DeveloperConsoleUI.instance.DeveloperConsole.RevokeAdminAccesss();` - Revokes console admin access
