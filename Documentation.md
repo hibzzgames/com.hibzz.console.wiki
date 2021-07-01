@@ -9,3 +9,14 @@ https://github.com/Hibzz-Games/com.hibzz.console.git
 Once the package is installed, navigate to `Packages > hibzz.unity.console > Prefabs` and drag and drop the `DeveloperConsole` to the preferred scene. Note that there can be only one instance of the console and any instances added will be removed automatically when entering play mode. Just to be safe, press the ***"Scan for Commands"*** button from the unity inspector so that the console is up to date on all commands.
 
 By default, the Slash button (`/`) is used as the prefix and to activate the console from the keyboard. This can be modified easily in the prefab. You may also change the default log color from here.
+
+
+## Built-in console commands
+Here is a list of built-in commands available with hibzz.console:
+- /clear - clears the console logs
+- /version - prints the version of the game
+- /console.help - prints a link to the hibzz.console github repository
+- /admin <password> - when a matching password is entered, grants admin access to the console
+- /admin revoke - revokes admin access to the console commands
+
+*Note: `Packages > hibzz.unity.console > Commands` stores the built-in commands. Here you may mark a console command to be not included in the automatic scan.*
