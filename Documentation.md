@@ -19,10 +19,15 @@ Creating custom commands is a two-step process: Creating the custom console comm
 using unity.engine;
 using hibzz.console;
 
-[CommandTooltip("Tooltip for what this console command does goes here")]
+[CommandTooltip("Tooltip for what this console command does goes here")]  // optional
+[CreateAssetMenu(filename = "exampleCmd", menuName = "Console/Custom/Example")] // creates an asset menu from which the console command asset can be created
 public class CustomCommandExample : ConsoleCommand
 {
-
+    // default constructor is used to set the default values when creating the console command asset
+    public CustomCommandExample()
+    {
+        CommandWord = "example";
+    }
 }
 
 ```
