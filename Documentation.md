@@ -16,34 +16,35 @@ By default, the Slash button (`/`) is used as the prefix and to activate the con
 Creating custom commands is a two-step process: Creating the custom console command script, then creating the console command asset. Below is a template on how to format a custom command script while using the hibzz.console framework.
 
 ```c#
-using unity.engine;
-using hibzz.console;
+using UnityEngine;
+using Hibzz.Console;
 
-[CommandTooltip("Tooltip for what this console command does goes here")]  // optional
-[CreateAssetMenu(filename = "exampleCmd", menuName = "Console/Custom/Example")] // creates an asset menu from which the console command asset can be created
+[CommandTooltip("Tooltip for what this console command does goes here")]        // optional
+[CreateAssetMenu(fileName = "exampleCmd", menuName = "Console/Custom/Example")] // creates an asset menu from which the console command asset can be created
 public class CustomCommandExample : ConsoleCommand
 {
-    // default constructor is used to set the default values when creating the console command asset
-    public CustomCommandExample()
-    {
-        CommandWord = "example";    // by default /example is used to execute the command
-        RequiresAdminAccess = true; // by default this command can only be executed when the player has admin access
-        IncludeInScan = true;       // by default this command gets included in automatic command scan
-    }
+	// default constructor is used to set the default values when creating the console command asset
+	public CustomCommandExample()
+	{
+		CommandWord = "example";    // by default /example is used to execute the command
+		RequiresAdminAccess = true; // by default this command can only be executed when the player has admin access
+		IncludeInScan = true;       // by default this command gets included in automatic command scan
+	}
 
-    // whenever the player enters the command, this function is called with a list of space-separated strings as args
-    public override bool Process(string[] args)
-    {
-         DeveloperConsoleUI.log("example message with first args = " + args[0]);    // Prints the message with the first args in default color
-         DeveloperConsoleUI.log("Yellow Message", Color.yellow);                    // Prints the message in yellow color
-         return true;                                                               // if the command executes successfully return true, else false
-    }
+	// whenever the player enters the command, this function is called with a list of space-separated strings as args
+	public override bool Process(string[] args)
+	{
+		DeveloperConsoleUI.Log("example message with first args = " + args[0]); // Prints the message with the first args in default color
+		DeveloperConsoleUI.Log("Yellow Message", Color.yellow);                 // Prints the message in yellow color
+		return true;                                                            // if the command executes successfully return true, else false
+	}
 }
 
 ```
 
-The next step is to create the console command asset.
+The next step is to create the console command asset. To do so, go to the asset browser and right-click and navigate to the create menu. From there you can navigate through the dropdown lists as specified in the `menuName` in the script above. Here is a [reference image](https://user-images.githubusercontent.com/37605842/124120843-da267a80-da91-11eb-9f74-18eb032d8bc0.png) that represents how to navigate and create the example console command asset scripted above.
 
+After creating the console command asset, the asset lets the users modify the commands how they want. By default, the users can change the Command Word, choose if they want to mark the asset as an admin only command, or if they want to mark the asset to be ignored in the automatic scan. While writing the custom command scripts, the users can also specify additional properties like the `password` field in the built-in console command called `AdminPassword`. 
 
 <br>
 
