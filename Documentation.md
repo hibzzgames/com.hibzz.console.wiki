@@ -48,6 +48,19 @@ After creating the console command asset, the asset lets the users modify the co
 
 <br>
 
+## API Functions
+`Console.Log("Message");` - Prints the message
+
+`Console.Log("Message", Color.green);` - prints the message with the given color
+
+`Console.Clear();` - clears the console log
+
+`Console.RequestAdminAccess();` - Grants console admin access
+
+`Console.RevokeAdminAccess();` - Revokes console admin access
+
+<br>
+
 ## Built-in console commands
 Here is a list of built-in commands available with hibzz.console:
 - /clear - clears the console logs
@@ -55,18 +68,3 @@ Here is a list of built-in commands available with hibzz.console:
 - /console.help - prints a link to the hibzz.console github repository
 - /admin <password> - when a matching password is entered, grants admin access to the console
 - /admin revoke - revokes admin access to the console commands
-
-*Note: `Packages > hibzz.unity.console > Commands` stores the built-in commands. Here you may mark a console command to be not included in the automatic scan.*
-
-<br>
-
-## API Functions
-`DeveloperConsoleUI.Log("Message");` - Prints the message
-
-`DeveloperConsoleUI.Log("Message", Color.green);` - prints the message with the given color
-
-`DeveloperConsoleUI.Clear();` - clears the console log
-
-`DeveloperConsoleUI.instance.DeveloperConsole.RequestAdminAccess();` - Grants console admin access
-
-`DeveloperConsoleUI.instance.DeveloperConsole.RevokeAdminAccesss();` - Revokes console admin access
