@@ -1,3 +1,7 @@
+### [Version 1.0.3](https://github.com/Hibzz-Games/com.hibzz.console/pull/8)
+- Added a dictionary of objects used to store results as a cache to facilitate the communication between different commands
+- The command `/clear -cd` clears the cache dictionary
+
 ### [Version 1.0.2](https://github.com/Hibzz-Games/com.hibzz.console/pull/7)
 - Fixed an include error
 - Unified the static functions under the class `Console`
