@@ -1,3 +1,11 @@
+### [Version 1.1.0](https://github.com/Hibzz-Games/com.hibzz.console/pull/9)
+- Implemented feature to cycle through previous commands using the up and down arrow keys
+- Added a messaging system for sending messages such as error, warning, info, and success
+- Logged messages are selectable and copyable
+- Scan button now reserializes commands list
+- `/admin -r` is now used to revoke permission to console admin (as a part of the built-in script)
+-  Updated built-in commands to take advantage of the new messaging system
+
 ### [Version 1.0.3](https://github.com/Hibzz-Games/com.hibzz.console/pull/8)
 - Added a dictionary of objects used to store results as a cache to facilitate the communication between different commands
 - The command `/clear -cd` clears the cache dictionary
