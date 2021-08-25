@@ -6,9 +6,13 @@ The hibzz.console package is a tool and framework used to add an in-game console
 https://github.com/Hibzz-Games/com.hibzz.console.git
 ```
 
+Or, a better way to add it is using a scoped registry since the package is also published to NPM. To do so, from the package manager, go to advanced project settings where you can add new scoped registries. Here use `https://registry.npmjs.org` as the URL and add `com.hibzz.console` as a scope. Now under the package manager, you'll be able to view and install this package under "My Registries". By adding it as a scoped registry, you'll be able to choose the version you want to install as well as get updates directly from the package manager.
+
+
+
 Once the package is installed, go to the hierarchy window and right-click to add a new gameobject under Custom > Hibzz.Console. Note that only one instance of the console can exist at a time and any added instances will be removed automatically when entering play mode. Just to be safe, press the ***"Scan for Commands"*** button from the unity inspector so that the console is up to date on all commands.
 
-By default, the Slash button (`/`) is used as the prefix and to activate the console from the keyboard. This can be modified easily in the prefab. You may also change the default log color from here.
+By default, the Slash button (`/`) is used as the prefix and activates the keyboard console. This can be modified easily in the prefab. You may also change the default log color from here.
 
 <br>
 
@@ -34,9 +38,15 @@ public class CustomCommandExample : ConsoleCommand
 	// whenever the player enters the command, this function is called with a list of space-separated strings as args
 	public override bool Process(string[] args)
 	{
-		DeveloperConsoleUI.Log("example message with first args = " + args[0]); // Prints the message with the first args in default color
-		DeveloperConsoleUI.Log("Yellow Message", Color.yellow);                 // Prints the message in yellow color
-		return true;                                                            // if the command executes successfully return true, else false
+		Console.Log("example message with first args = " + args[0]); // Prints the message with the first args in default color
+		Console.Log("Yellow Message", Color.yellow);                 // Prints the message in yellow color
+		return true;                                                 // if the command executes successfully return true, else false
+	}
+
+	// [OPTIONAL] This is used to handle secure input, if the console commands wants to use the Console.RequestSecureInput API
+	public override void HandleSecureInput(string secureInput)
+	{
+		// Handle the secure input here
 	}
 }
 
@@ -49,15 +59,39 @@ After creating the console command asset, the asset lets the users modify the co
 <br>
 
 ## API Functions
-`Console.Log("Message");` - Prints the message
+`Console.Log(string message);` - Prints the message
 
-`Console.Log("Message", Color.green);` - prints the message with the given color
+`Console.Log(string message, Color color);` - Prints the message with the given color
 
-`Console.Clear();` - clears the console log
+`Console.Clear();` - Clears the console log
 
 `Console.RequestAdminAccess();` - Grants console admin access
 
 `Console.RevokeAdminAccess();` - Revokes console admin access
+
+`Console.PostError(string message)` - Display an error message
+
+`Console.PostWarning(string message)` - Display a warning message
+
+`Console.PostInfo(string message)` - Display an info message
+
+`Console.PostSuccess(string message)` - Display a success message
+
+`Console.Width(float width)` - Sets the width of the console
+
+`Console.Height(float height)` - Sets the height of the console
+
+`Console.RequestSecureInput(ConsoleCommand command, string placeholder = "SECURE INPUT")` - Used to request a secure input where the input can be handled by the ConsoleCommand's `HandleSecureInput` function.
+
+<br>
+
+## API Properties
+
+`bool Console.IsHovered` - Is the mouse hovering the console UI? (Helpful in preventing input bleeding)
+
+`bool Console.IsTextboxFocused` - Is the console textbox focused at the moment? (Helpful in preventing input bleeding)
+
+`Dictionary<string, Object> Console.CacheDictionary` - A dictionary to store cache results and intermediary values that can be used in the next process
 
 <br>
 
@@ -66,5 +100,5 @@ Here is a list of built-in commands available with hibzz.console:
 - /clear - clears the console logs
 - /version - prints the version of the game
 - /console.help - prints a link to the hibzz.console github repository
-- /admin <password> - when a matching password is entered, grants admin access to the console
-- /admin revoke - revokes admin access to the console commands
+- /admin - opens a secure input field that can be used to enter passwords, and when it matches, grants admin access
+- /admin -r - revokes admin access to the console commands
