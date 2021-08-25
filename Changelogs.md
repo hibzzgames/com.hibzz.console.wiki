@@ -1,3 +1,13 @@
+### [Version 1.2.0](https://github.com/Hibzz-Games/com.hibzz.console/pull/10)
+- Added resizable console window
+- Added command autocomplete
+- Added secure input which can be used for passwords or API keys
+- Renamed functions such as `LogError` used to post messages to the console are deprecated and are replaced by functions such as `PostError`
+- Console input now gets trimmed before being processed by the console. This doesn't apply to secure input.
+- Performance improvements
+- Known Issue: Unity logs a warning message when resizing windows. It's safe to ignore these warnings. I'm looking into how to suppress or fix it.
+ 
+
 ### [Version 1.1.0](https://github.com/Hibzz-Games/com.hibzz.console/pull/9)
 - Implemented feature to cycle through previous commands using the up and down arrow keys
 - Added a messaging system for sending messages such as error, warning, info, and success
