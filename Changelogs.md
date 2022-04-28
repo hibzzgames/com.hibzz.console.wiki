@@ -1,4 +1,4 @@
-## [Version 1.2.1](https://github.com/Hibzz-Games/com.hibzz.console/pull/12)
+### [Version 1.2.1](https://github.com/Hibzz-Games/com.hibzz.console/pull/12)
 - Added a predicate to hook custom functionality to non-command user input to the console
 - Added a meta file for the readme file to avoid throwing an error at the start
 - Fixed DeveloperConsoleUI.ToggleUI not working (thanks @Ratslayer)
