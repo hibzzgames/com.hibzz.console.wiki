@@ -1,3 +1,8 @@
+## [Version 1.2.1](https://github.com/Hibzz-Games/com.hibzz.console/pull/12)
+- Added a predicate to hook custom functionality to non-command user input to the console
+- Added a meta file for the readme file to avoid throwing an error at the start
+- Fixed DeveloperConsoleUI.ToggleUI not working (thanks @Ratslayer)
+
 ### [Version 1.2.0](https://github.com/Hibzz-Games/com.hibzz.console/pull/10)
 - Added resizable console window
 - Added command autocomplete
@@ -12,7 +17,7 @@
 - Implemented feature to cycle through previous commands using the up and down arrow keys
 - Added a messaging system for sending messages such as error, warning, info, and success
 - Logged messages are selectable and copyable
-- Scan button now reserializes commands list
+- The scan button now reserializes the commands list
 - `/admin -r` is now used to revoke permission to console admin (as a part of the built-in script)
 -  Updated built-in commands to take advantage of the new messaging system
 
@@ -44,7 +49,7 @@
   - /admin <password> - Gives admin access
   - /admin revoke - Revokes the admin access
 - Added a button that can automatically scan and populate the console with `ConsoleCommands`
-- Users can mark a `ConsoleCommand` to be ignored from automatic scan
+- Users can mark a `ConsoleCommand` to be ignored from the automatic scan
 - Added default command words for existing commands
 - Pressing the control key and clicking an HTTPS URL opens the link in the default browser
 
