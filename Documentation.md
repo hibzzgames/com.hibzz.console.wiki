@@ -95,6 +95,16 @@ After creating the console command asset, the asset lets the users modify the co
 
 <br>
 
+## Hibzz.DefineManager
+[![GitHub release (latest by date)](https://img.shields.io/github/v/release/Hibzz-Games/Hibzz.DefineManager?label=Define.Manager%20Github&style=for-the-badge)](https://github.com/Hibzz-Games/Hibzz.DefineManager)
+
+This package supports [Hibzz.DefineManager](https://github.com/Hibzz-Games/Hibzz.DefineManager/) to enable optional features. The optional features include:
+
+- **Pre-built Commands** - When enabled, this package provides optional pre-built scripts that can give quick access to certain useful commands.
+- **Cache Dictionary** - Cache Dictionary is a tool provided by the Console that let's commands cache and store data to communicate with each other.
+
+<br>
+
 ## Built-in console commands
 Here is a list of built-in commands available with hibzz.console:
 - /clear - clears the console logs
